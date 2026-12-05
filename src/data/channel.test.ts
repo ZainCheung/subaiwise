@@ -104,6 +104,11 @@ describe('channel resolver', () => {
     expect(isThirdParty('DeepSeek', commandCode.channel)).toBe(true)
   })
 
+  it('maps OpenDesign Go separately from its models’ manufacturers', () => {
+    expect(resolveChannel({ id: 'opendesign_go::glm-5.4', manufacturer: 'Zhipu' }))
+      .toMatchObject({ channel: 'OpenDesign', known: true, matchedPrefix: 'opendesign_go' })
+  })
+
   it('maps Devin plans as a third-party OpenAI access channel', () => {
     const resolved = resolveChannel({
       planId: 'devin_max',

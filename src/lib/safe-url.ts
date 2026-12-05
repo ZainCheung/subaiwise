@@ -9,7 +9,9 @@ export function isSafeHttpUrl(value: string): boolean {
 }
 
 export function extractHttpUrls(text: string): string[] {
-  const matches = text.match(/https?:\/\/[^\s<>"'）)]+/gi) ?? []
+  // A semicolon between source URLs is a delimiter; leave other semicolons intact.
+  const separated = text.replace(/[;；](?=https?:\/\/)/gi, ' ')
+  const matches = separated.match(/https?:\/\/[^\s<>"'）)]+/gi) ?? []
   const urls: string[] = []
   const seen = new Set<string>()
   for (const raw of matches) {
