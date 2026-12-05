@@ -23,6 +23,7 @@ export const MANUFACTURER_ALIASES: Record<string, string> = {
 export const CHANNEL_BY_PLAN_PREFIX: ReadonlyArray<readonly [string, string]> = [
   ['command_code', 'Command Code'],
   ['opencode', 'OpenCode'],
+  ['opendesign_go', 'OpenDesign'],
   ['chatgpt', 'OpenAI'],
   ['openai', 'OpenAI'],
   ['claude', 'Anthropic'],
