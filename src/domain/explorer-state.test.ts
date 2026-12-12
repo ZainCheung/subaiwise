@@ -161,6 +161,25 @@ describe('explorer localStorage state', () => {
     expect(restored.query).toBe('opus')
   })
 
+  it('falls back to Code Arena when a saved OpenDesign Arena board is retired', () => {
+    const leaderboards = { ...dataset.leaderboards }
+    delete leaderboards.open_design_arena
+    const updated = { ...dataset, leaderboards }
+    const oldBoard = 'open_design_arena'
+    const storage = new Map<string, string>([
+      [EXPLORER_STORAGE_KEY, encodeURIComponent(JSON.stringify({
+        v: 1, board: oldBoard, scoreBoard: oldBoard, sort: oldBoard, query: 'opus',
+      }))],
+    ])
+    stubStorage(storage)
+
+    const restored = restoreExplorerState(readStoredExplorerState(), updated)
+    expect(restored.board).toBe('arena_code')
+    expect(restored.scoreBoard).toBe('arena_code')
+    expect(restored.sort).toBe('price')
+    expect(restored.query).toBe('opus')
+  })
+
   it('falls back to defaults for corrupted storage payloads', () => {
     const storage = new Map<string, string>([
       [EXPLORER_STORAGE_KEY, 'not-json-at-all'],

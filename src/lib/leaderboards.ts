@@ -123,7 +123,7 @@ export const LEADERBOARD_PRESENTATION = [
   {
     key: 'terminal_bench_4',
     canonicalKey: 'terminalBench4',
-    title: { en: 'Terminal-Bench 4.0', zh: 'Terminal-Bench 4.0' },
+    title: { en: 'Terminal-Bench', zh: 'Terminal-Bench' },
     titleKey: 'boardTerminalBench',
     shortKey: 'metricTerminalBenchShort',
     longKey: 'metricTerminalBenchLong',
@@ -184,7 +184,14 @@ export function resolveLeaderboardPresentation(
 ): ResolvedLeaderboardPresentation {
   const known = PRESENTATION_BY_KEY[key as LeaderboardKey]
   if (known) {
-    return { ...known, tags: [...known.tags], fallback: false }
+    // The dataset key is stable across Terminal-Bench releases.
+    const name = known.key === 'terminal_bench_4' ? meta?.name?.trim() : undefined
+    return {
+      ...known,
+      title: name ? { en: name, zh: name } : known.title,
+      tags: [...known.tags],
+      fallback: false,
+    }
   }
 
   warnMissingPresentation(key)

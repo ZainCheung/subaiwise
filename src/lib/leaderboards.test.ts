@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { boardTitle } from './labels'
 import {
   availableLeaderboardKeys,
   canonicalBenchmarkKey,
@@ -21,16 +22,19 @@ describe('leaderboard discovery vs presentation', () => {
     ])
   })
 
-  it('includes Terminal-Bench 4.0 as a known presentation', () => {
-    const presentation = resolveLeaderboardPresentation('terminal_bench_4', {
-      name: 'Terminal-Bench 4.0',
-      metric: 'Resolution Rate %',
-    })
+  it.each(['4.0', '4.1'])('uses the dataset Terminal-Bench %s name in both languages', (version) => {
+    const meta = { name: `Terminal-Bench ${version}`, metric: 'Resolution Rate %' }
+    const presentation = resolveLeaderboardPresentation('terminal_bench_4', meta)
     expect(presentation.fallback).toBe(false)
     expect(presentation.canonicalKey).toBe('terminalBench4')
     expect(presentation.formatter).toBe('percent')
-    expect(presentation.title.en).toBe('Terminal-Bench 4.0')
-    expect(presentation.title.zh).toBe('Terminal-Bench 4.0')
+    expect(boardTitle('terminal_bench_4', 'en', meta)).toBe(meta.name)
+    expect(boardTitle('terminal_bench_4', 'zh', meta)).toBe(meta.name)
+  })
+
+  it('uses a version-neutral Terminal-Bench label when metadata is absent', () => {
+    expect(boardTitle('terminal_bench_4', 'en')).toBe('Terminal-Bench')
+    expect(boardTitle('terminal_bench_4', 'zh', { name: '  ', metric: 'Resolution Rate %' })).toBe('Terminal-Bench')
   })
 
   it('orders known boards before unknown boards, then alphabetically', () => {
